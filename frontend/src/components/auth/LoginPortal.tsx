@@ -183,7 +183,22 @@ export const LoginPortal: React.FC = () => {
 
     return (
         <>
-
+            {isLoading && (
+                <div className="sync-overlay">
+                    <div className="sync-overlay-content">
+                        <div className="sync-overlay-spinner">
+                            <div className="sync-pulse-ring"></div>
+                            <div className="sync-pulse-ring delay-1"></div>
+                            <div className="sync-pulse-ring delay-2"></div>
+                            <GraduationCap size={36} className="sync-overlay-icon" style={{ color: 'var(--primary-color)' }} />
+                        </div>
+                        <h2 className="sync-overlay-title">Authenticating</h2>
+                        {activeView === 'new' && (
+                            <p className="sync-overlay-desc">Verifying your Google identity and loading your student workspace. Please wait...</p>
+                        )}
+                    </div>
+                </div>
+            )}
 
             <div className="login-form-container">
                     <div className="welcome-header desktop-only">

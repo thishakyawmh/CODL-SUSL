@@ -1444,6 +1444,7 @@ const ProgramDashboard: React.FC<{ course: Course, onBack: () => void }> = ({ co
                                         marginTop: '10px',
                                         width: 'fit-content'
                                     }}>
+
                                         <span>
                                             {overview.kpis.evidence_status === 'insufficient'
                                                 ? `Insufficient program-specific evidence. Only ${overview.kpis.student_count || 0} relevant student responses and ${overview.kpis.industry_count || 0} relevant industry responses were found.`
@@ -2129,7 +2130,8 @@ const ProgramDashboard: React.FC<{ course: Course, onBack: () => void }> = ({ co
                                     </div>
                                 )}
                             </div>
-                        </div>      </div>
+                        </div>
+                    </div>
                 </div>
             </div>
 
