@@ -720,7 +720,7 @@ export const ManageExamStudents: React.FC = () => {
         <>
             <div className="cm-container">
                 { }
-                <div className="admin-page-header" style={{ display: 'flex', flexDirection: 'column', gap: '20px', alignItems: 'flex-start' }}>
+                <div className="admin-page-header" style={{ display: 'flex', flexDirection: 'column', gap: '12px', alignItems: 'flex-start' }}>
                     <button
                         className="cm-back-btn"
                         onClick={() => navigate(`/admin/courses/manage/${id}?batch=${encodeURIComponent(batchFromUrl)}&section=exams`)}

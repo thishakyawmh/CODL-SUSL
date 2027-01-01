@@ -204,7 +204,7 @@ export const CourseManagement: React.FC = () => {
                     {(levelFilter !== 'all' || searchTerm !== '') && (
                         <button
                             className="cm-back-text-btn"
-                            style={{ marginBottom: '16px', marginLeft: '-16px' }}
+                            style={{ marginBottom: '8px', marginLeft: '-16px' }}
                             onClick={() => {
                                 setLevelFilter('all');
                                 setSearchTerm('');

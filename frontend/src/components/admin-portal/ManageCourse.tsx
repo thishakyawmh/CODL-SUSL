@@ -766,8 +766,8 @@ export const ManageCourse: React.FC = () => {
 
     const getFilteredApprovalRequests = () => {
         return approvalRequests.filter(req => {
-            const matchesBatch = !selectedBatch || 
-                (req.batch && req.batch.toString().trim().toLowerCase() === selectedBatch.toString().trim().toLowerCase()) || 
+            const matchesBatch = !selectedBatch ||
+                (req.batch && req.batch.toString().trim().toLowerCase() === selectedBatch.toString().trim().toLowerCase()) ||
                 (req.examTitle && exams.find(e => e.title === req.examTitle)?.batch?.toString().trim().toLowerCase() === selectedBatch.toString().trim().toLowerCase());
             if (!matchesBatch) return false;
 
@@ -783,7 +783,7 @@ export const ManageCourse: React.FC = () => {
 
     const getFilteredEnrollmentRequests = () => {
         return enrollmentRequests.filter(req => {
-            const matchesBatch = !selectedBatch || 
+            const matchesBatch = !selectedBatch ||
                 (req.batch && req.batch.toString().trim().toLowerCase() === selectedBatch.toString().trim().toLowerCase());
             if (!matchesBatch) return false;
 
@@ -1721,7 +1721,7 @@ export const ManageCourse: React.FC = () => {
             if (action === 'approve') {
                 setEnrolledStudents(prev => prev.map(s =>
                     (s.real_id && Number(s.real_id) === Number(reqObj.user_id)) ||
-                    (reqObj.user?.student_number && s.student_number === reqObj.user.student_number)
+                        (reqObj.user?.student_number && s.student_number === reqObj.user.student_number)
                         ? { ...s, group: reqObj.requested_group }
                         : s
                 ));
@@ -3092,7 +3092,7 @@ export const ManageCourse: React.FC = () => {
     return (
         <div className="cm-container">
             <div style={{
-                marginBottom: (activeSection === 'approvals_req' || activeSection === 'enrollment_req' || activeSection === 'waitlist' || activeSection === 'group_requests') ? '16px' : '36px',
+                marginBottom: '12px',
                 display: 'flex',
                 alignItems: 'stretch',
                 gap: '8px'
@@ -3173,8 +3173,8 @@ export const ManageCourse: React.FC = () => {
                             {activeSection === 'materials' && 'Course Materials'}
                         </h1>
                         <p className="admin-page-subtitle" style={{ marginBottom: '0' }}>
-                            {!selectedBatch && !activeSection && `Manage batches for ${course.title}. Click manage to open batch specific modules.`}
-                            {selectedBatch && !activeSection && !selectedGroup && hasCreatedGroups && userRole !== 'lecturer' && `Manage groups for ${course.title} - ${selectedBatch}. Click Manage Modules on a group or manage allocations.`}
+                            {!selectedBatch && !activeSection && `Manage batches for ${course.title}.`}
+                            {selectedBatch && !activeSection && !selectedGroup && hasCreatedGroups && userRole !== 'lecturer' && `Manage groups for ${course.title} - ${selectedBatch}.`}
                             {selectedBatch && !activeSection && (selectedGroup !== null || !hasCreatedGroups || userRole === 'lecturer') && `Overview and management modules for ${course.title} - ${selectedBatch}${selectedGroup && selectedGroup !== '__ALL__' ? ` (${selectedGroup})` : ''}.`}
                             {activeSection === 'details' && 'Update basic information, timelines and academic structures.'}
                             {activeSection === 'announcements' && 'Broadcast messages, updates, and important notices to the entire batch.'}
@@ -3831,45 +3831,45 @@ export const ManageCourse: React.FC = () => {
             {selectedBatch && activeSection === null && (selectedGroup !== null || !hasCreatedGroups || userRole === 'lecturer') && (
                 <div className="management-nav-container">
                     {(!hasCreatedGroups || !selectedGroup || selectedGroup === '__ALL__') && (
-                    <div className="nav-button-card" onClick={() => setActiveSection('enrollment_req')}>
-                        <div style={{
-                            position: 'absolute',
-                            top: '24px',
-                            right: '24px',
-                            padding: '6px 14px',
-                            borderRadius: '20px',
-                            background: 'rgba(124, 58, 237, 0.08)',
-                            border: '1px solid rgba(124, 58, 237, 0.2)',
-                            color: 'var(--primary-color)',
-                            fontSize: '11px',
-                            fontWeight: 800,
-                            textTransform: 'uppercase',
-                            letterSpacing: '0.05em',
-                            display: 'flex',
-                            alignItems: 'center',
-                            gap: '6px',
-                            boxShadow: '0 2px 10px rgba(124, 58, 237, 0.05)'
-                        }}>
-                            <span style={{
-                                width: '6px',
-                                height: '6px',
-                                borderRadius: '50%',
-                                background: 'var(--primary-color)',
-                                boxShadow: '0 0 8px var(--primary-color)'
-                            }}></span>
-                            {userRole === 'super_admin' ? 'Super Admin' : userRole.split('_').map((w: string) => w.charAt(0).toUpperCase() + w.slice(1)).join(' ')}
+                        <div className="nav-button-card" onClick={() => setActiveSection('enrollment_req')}>
+                            <div style={{
+                                position: 'absolute',
+                                top: '24px',
+                                right: '24px',
+                                padding: '6px 14px',
+                                borderRadius: '20px',
+                                background: 'rgba(124, 58, 237, 0.08)',
+                                border: '1px solid rgba(124, 58, 237, 0.2)',
+                                color: 'var(--primary-color)',
+                                fontSize: '11px',
+                                fontWeight: 800,
+                                textTransform: 'uppercase',
+                                letterSpacing: '0.05em',
+                                display: 'flex',
+                                alignItems: 'center',
+                                gap: '6px',
+                                boxShadow: '0 2px 10px rgba(124, 58, 237, 0.05)'
+                            }}>
+                                <span style={{
+                                    width: '6px',
+                                    height: '6px',
+                                    borderRadius: '50%',
+                                    background: 'var(--primary-color)',
+                                    boxShadow: '0 0 8px var(--primary-color)'
+                                }}></span>
+                                {userRole === 'super_admin' ? 'Super Admin' : userRole.split('_').map((w: string) => w.charAt(0).toUpperCase() + w.slice(1)).join(' ')}
+                            </div>
+                            <div className="nav-card-icon" style={{ background: '#F0F9FF', color: '#0EA5E9' }}>
+                                <ClipboardList size={28} />
+                            </div>
+                            <div className="nav-card-content">
+                                <h3>Enrollment Management</h3>
+                                <p>Track enrollment requests and manage registration statuses.</p>
+                            </div>
+                            <div className="nav-card-arrow">
+                                <ArrowLeft size={18} style={{ transform: 'rotate(180deg)' }} />
+                            </div>
                         </div>
-                        <div className="nav-card-icon" style={{ background: '#F0F9FF', color: '#0EA5E9' }}>
-                            <ClipboardList size={28} />
-                        </div>
-                        <div className="nav-card-content">
-                            <h3>Enrollment Management</h3>
-                            <p>Track enrollment requests and manage registration statuses.</p>
-                        </div>
-                        <div className="nav-card-arrow">
-                            <ArrowLeft size={18} style={{ transform: 'rotate(180deg)' }} />
-                        </div>
-                    </div>
                     )}
 
                     { }
@@ -3914,18 +3914,18 @@ export const ManageCourse: React.FC = () => {
                     </div>
 
                     {(!hasCreatedGroups || !selectedGroup || selectedGroup === '__ALL__') && (
-                    <div className="nav-button-card" onClick={() => setActiveSection('announcements')}>
-                        <div className="nav-card-icon" style={{ background: '#FDF2F8', color: '#DB2777' }}>
-                            <Mail size={28} />
+                        <div className="nav-button-card" onClick={() => setActiveSection('announcements')}>
+                            <div className="nav-card-icon" style={{ background: '#FDF2F8', color: '#DB2777' }}>
+                                <Mail size={28} />
+                            </div>
+                            <div className="nav-card-content">
+                                <h3>Announcements</h3>
+                                <p>Broadcast messages, updates, and important notices.</p>
+                            </div>
+                            <div className="nav-card-arrow">
+                                <ArrowLeft size={18} style={{ transform: 'rotate(180deg)' }} />
+                            </div>
                         </div>
-                        <div className="nav-card-content">
-                            <h3>Announcements</h3>
-                            <p>Broadcast messages, updates, and important notices.</p>
-                        </div>
-                        <div className="nav-card-arrow">
-                            <ArrowLeft size={18} style={{ transform: 'rotate(180deg)' }} />
-                        </div>
-                    </div>
                     )}
 
                     { }
@@ -4170,109 +4170,109 @@ export const ManageCourse: React.FC = () => {
                                                             ? ann.groups
                                                             : (ann.group ? String(ann.group).split(',').map((s: string) => s.trim()).filter(Boolean) : []);
                                                         return (
-                                                        <div
-                                                            key={idx}
-                                                            style={{
-                                                                display: 'flex',
-                                                                justifyContent: 'space-between',
-                                                                alignItems: 'flex-start',
-                                                                padding: '16px',
-                                                                borderRadius: '12px',
-                                                                background: '#F8FAFC',
-                                                                borderLeft: `4px solid ${ann.iconColor || 'var(--primary-color)'}`
-                                                            }}
-                                                        >
-                                                            <div>
-                                                                <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '4px', flexWrap: 'wrap' }}>
-                                                                    <span
-                                                                        style={{
-                                                                            fontSize: '11px',
-                                                                            fontWeight: 700,
-                                                                            padding: '2px 8px',
-                                                                            borderRadius: '4px',
-                                                                            color: ann.iconColor,
-                                                                            background: `${ann.iconColor}15`
-                                                                        }}
-                                                                    >
-                                                                        {ann.type}
-                                                                    </span>
-                                                                    {targetBadges.length > 0 ? (
-                                                                        targetBadges.map((tg, tIdx) => (
-                                                                            <span
-                                                                                key={tIdx}
-                                                                                style={{
-                                                                                    fontSize: '11px',
-                                                                                    fontWeight: 700,
-                                                                                    padding: '2px 8px',
-                                                                                    borderRadius: '4px',
-                                                                                    color: '#6D28D9',
-                                                                                    background: '#EDE9FE',
-                                                                                    border: '1px solid #DDD6FE'
-                                                                                }}
-                                                                            >
-                                                                                {tg}
-                                                                            </span>
-                                                                        ))
-                                                                    ) : (
-                                                                        selectedBatchObj?.groups && selectedBatchObj.groups.length > 0 && (
-                                                                            <span
-                                                                                style={{
-                                                                                    fontSize: '11px',
-                                                                                    fontWeight: 700,
-                                                                                    padding: '2px 8px',
-                                                                                    borderRadius: '4px',
-                                                                                    color: '#475569',
-                                                                                    background: '#E2E8F0'
-                                                                                }}
-                                                                            >
-                                                                                All Groups
-                                                                            </span>
-                                                                        )
-                                                                    )}
-                                                                    <span style={{ fontSize: '12px', color: '#94A3B8' }}>{ann.date}</span>
-                                                                </div>
-                                                                <h4 style={{ margin: '0 0 6px 0', fontSize: '15px', fontWeight: 700, color: '#1E293B' }}>{ann.title}</h4>
-                                                                <p style={{ margin: 0, fontSize: '13px', color: '#475569', lineHeight: 1.5 }}>{ann.desc}</p>
-                                                                {ann.attachment_url && (
-                                                                    <div style={{ marginTop: '8px', display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '6px 12px', background: '#FFFFFF', border: '1px solid #E2E8F0', borderRadius: '8px' }}>
-                                                                        <FileText size={14} color="#4F46E5" />
-                                                                        <span style={{ fontSize: '12px', fontWeight: 600, color: '#334155' }}>
-                                                                            {ann.attachment_name || 'Attached Document'}
-                                                                        </span>
-                                                                        {ann.attachment_size && (
-                                                                            <span style={{ fontSize: '11px', color: '#94A3B8' }}>({ann.attachment_size})</span>
-                                                                        )}
-                                                                        <a
-                                                                            href={ann.attachment_url}
-                                                                            target="_blank"
-                                                                            rel="noopener noreferrer"
-                                                                            style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', fontSize: '11px', fontWeight: 700, color: '#4F46E5', textDecoration: 'none', marginLeft: '6px' }}
-                                                                            onClick={(e) => e.stopPropagation()}
-                                                                        >
-                                                                            <Download size={12} /> Open
-                                                                        </a>
-                                                                    </div>
-                                                                )}
-                                                            </div>
-                                                            <button
-                                                                onClick={() => handleDeleteAnnouncement(ann)}
+                                                            <div
+                                                                key={idx}
                                                                 style={{
-                                                                    background: 'none',
-                                                                    border: 'none',
-                                                                    color: '#94A3B8',
-                                                                    cursor: 'pointer',
-                                                                    padding: '4px',
-                                                                    borderRadius: '4px',
                                                                     display: 'flex',
-                                                                    alignItems: 'center',
-                                                                    justifyContent: 'center'
+                                                                    justifyContent: 'space-between',
+                                                                    alignItems: 'flex-start',
+                                                                    padding: '16px',
+                                                                    borderRadius: '12px',
+                                                                    background: '#F8FAFC',
+                                                                    borderLeft: `4px solid ${ann.iconColor || 'var(--primary-color)'}`
                                                                 }}
-                                                                onMouseEnter={(e) => e.currentTarget.style.color = '#EF4444'}
-                                                                onMouseLeave={(e) => e.currentTarget.style.color = '#94A3B8'}
                                                             >
-                                                                <Trash2 size={16} />
-                                                            </button>
-                                                        </div>
+                                                                <div>
+                                                                    <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '4px', flexWrap: 'wrap' }}>
+                                                                        <span
+                                                                            style={{
+                                                                                fontSize: '11px',
+                                                                                fontWeight: 700,
+                                                                                padding: '2px 8px',
+                                                                                borderRadius: '4px',
+                                                                                color: ann.iconColor,
+                                                                                background: `${ann.iconColor}15`
+                                                                            }}
+                                                                        >
+                                                                            {ann.type}
+                                                                        </span>
+                                                                        {targetBadges.length > 0 ? (
+                                                                            targetBadges.map((tg, tIdx) => (
+                                                                                <span
+                                                                                    key={tIdx}
+                                                                                    style={{
+                                                                                        fontSize: '11px',
+                                                                                        fontWeight: 700,
+                                                                                        padding: '2px 8px',
+                                                                                        borderRadius: '4px',
+                                                                                        color: '#6D28D9',
+                                                                                        background: '#EDE9FE',
+                                                                                        border: '1px solid #DDD6FE'
+                                                                                    }}
+                                                                                >
+                                                                                    {tg}
+                                                                                </span>
+                                                                            ))
+                                                                        ) : (
+                                                                            selectedBatchObj?.groups && selectedBatchObj.groups.length > 0 && (
+                                                                                <span
+                                                                                    style={{
+                                                                                        fontSize: '11px',
+                                                                                        fontWeight: 700,
+                                                                                        padding: '2px 8px',
+                                                                                        borderRadius: '4px',
+                                                                                        color: '#475569',
+                                                                                        background: '#E2E8F0'
+                                                                                    }}
+                                                                                >
+                                                                                    All Groups
+                                                                                </span>
+                                                                            )
+                                                                        )}
+                                                                        <span style={{ fontSize: '12px', color: '#94A3B8' }}>{ann.date}</span>
+                                                                    </div>
+                                                                    <h4 style={{ margin: '0 0 6px 0', fontSize: '15px', fontWeight: 700, color: '#1E293B' }}>{ann.title}</h4>
+                                                                    <p style={{ margin: 0, fontSize: '13px', color: '#475569', lineHeight: 1.5 }}>{ann.desc}</p>
+                                                                    {ann.attachment_url && (
+                                                                        <div style={{ marginTop: '8px', display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '6px 12px', background: '#FFFFFF', border: '1px solid #E2E8F0', borderRadius: '8px' }}>
+                                                                            <FileText size={14} color="#4F46E5" />
+                                                                            <span style={{ fontSize: '12px', fontWeight: 600, color: '#334155' }}>
+                                                                                {ann.attachment_name || 'Attached Document'}
+                                                                            </span>
+                                                                            {ann.attachment_size && (
+                                                                                <span style={{ fontSize: '11px', color: '#94A3B8' }}>({ann.attachment_size})</span>
+                                                                            )}
+                                                                            <a
+                                                                                href={ann.attachment_url}
+                                                                                target="_blank"
+                                                                                rel="noopener noreferrer"
+                                                                                style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', fontSize: '11px', fontWeight: 700, color: '#4F46E5', textDecoration: 'none', marginLeft: '6px' }}
+                                                                                onClick={(e) => e.stopPropagation()}
+                                                                            >
+                                                                                <Download size={12} /> Open
+                                                                            </a>
+                                                                        </div>
+                                                                    )}
+                                                                </div>
+                                                                <button
+                                                                    onClick={() => handleDeleteAnnouncement(ann)}
+                                                                    style={{
+                                                                        background: 'none',
+                                                                        border: 'none',
+                                                                        color: '#94A3B8',
+                                                                        cursor: 'pointer',
+                                                                        padding: '4px',
+                                                                        borderRadius: '4px',
+                                                                        display: 'flex',
+                                                                        alignItems: 'center',
+                                                                        justifyContent: 'center'
+                                                                    }}
+                                                                    onMouseEnter={(e) => e.currentTarget.style.color = '#EF4444'}
+                                                                    onMouseLeave={(e) => e.currentTarget.style.color = '#94A3B8'}
+                                                                >
+                                                                    <Trash2 size={16} />
+                                                                </button>
+                                                            </div>
                                                         );
                                                     })}
                                                 </div>
@@ -4524,243 +4524,243 @@ export const ManageCourse: React.FC = () => {
                                 <div style={{ background: 'transparent', border: 'none', boxShadow: 'none' }}>
                                     <div style={{ background: 'transparent', border: 'none', boxShadow: 'none', padding: 0 }}>
                                         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))', gap: '24px' }}>
-                                            {exams.filter(exam => !selectedBatch || 
-                                                (exam.batch && exam.batch.toString().trim().toLowerCase() === selectedBatch.toString().trim().toLowerCase()) || 
+                                            {exams.filter(exam => !selectedBatch ||
+                                                (exam.batch && exam.batch.toString().trim().toLowerCase() === selectedBatch.toString().trim().toLowerCase()) ||
                                                 (exam.batch_name && exam.batch_name.toString().trim().toLowerCase() === selectedBatch.toString().trim().toLowerCase())).map(exam => {
-                                                const getExamStatus = (s: string) => {
-                                                    const statusMap: Record<string, { color: string, bg: string }> = {
-                                                        'Registration Open': { color: '#10B981', bg: '#ECFDF5' },
-                                                        'Registrations are Open': { color: '#10B981', bg: '#ECFDF5' },
-                                                        'Open': { color: '#10B981', bg: '#ECFDF5' },
-                                                        'On Progress': { color: '#3B82F6', bg: '#EFF6FF' },
-                                                        'Evaluation Phase': { color: '#F59E0B', bg: '#FFFBEB' },
-                                                        'Results Released': { color: '#8B5CF6', bg: '#F5F3FF' },
-                                                        'Result Updated': { color: '#D97706', bg: '#FEF3C7' },
-                                                        'Closed': { color: '#EF4444', bg: '#FEF2F2' },
-                                                        'Exam Closed': { color: '#EF4444', bg: '#FEF2F2' },
-                                                        'Registrations are Closed': { color: '#EF4444', bg: '#FEF2F2' },
-                                                        'Registration Closed': { color: '#EF4444', bg: '#FEF2F2' },
-                                                        'Upcoming': { color: '#6366F1', bg: '#EEF2FF' }
+                                                    const getExamStatus = (s: string) => {
+                                                        const statusMap: Record<string, { color: string, bg: string }> = {
+                                                            'Registration Open': { color: '#10B981', bg: '#ECFDF5' },
+                                                            'Registrations are Open': { color: '#10B981', bg: '#ECFDF5' },
+                                                            'Open': { color: '#10B981', bg: '#ECFDF5' },
+                                                            'On Progress': { color: '#3B82F6', bg: '#EFF6FF' },
+                                                            'Evaluation Phase': { color: '#F59E0B', bg: '#FFFBEB' },
+                                                            'Results Released': { color: '#8B5CF6', bg: '#F5F3FF' },
+                                                            'Result Updated': { color: '#D97706', bg: '#FEF3C7' },
+                                                            'Closed': { color: '#EF4444', bg: '#FEF2F2' },
+                                                            'Exam Closed': { color: '#EF4444', bg: '#FEF2F2' },
+                                                            'Registrations are Closed': { color: '#EF4444', bg: '#FEF2F2' },
+                                                            'Registration Closed': { color: '#EF4444', bg: '#FEF2F2' },
+                                                            'Upcoming': { color: '#6366F1', bg: '#EEF2FF' }
+                                                        };
+                                                        return statusMap[s] || { color: '#64748B', bg: '#F8FAFC' };
                                                     };
-                                                    return statusMap[s] || { color: '#64748B', bg: '#F8FAFC' };
-                                                };
-                                                const status = getExamStatus((() => {
-                                                    if (!exam.deadline) return exam.status;
-                                                    try {
-                                                        const dDate = new Date(exam.deadline);
-                                                        if (isNaN(dDate.getTime())) return exam.status;
-                                                        if (dDate.getTime() < new Date().setHours(0, 0, 0, 0) && ((exam.status as string) === 'Registration Open' || (exam.status as string) === 'Registrations are Open' || (exam.status as string) === 'Open')) {
-                                                            return 'Closed';
-                                                        }
-                                                    } catch (e) { }
-                                                    return exam.status;
-                                                })());
+                                                    const status = getExamStatus((() => {
+                                                        if (!exam.deadline) return exam.status;
+                                                        try {
+                                                            const dDate = new Date(exam.deadline);
+                                                            if (isNaN(dDate.getTime())) return exam.status;
+                                                            if (dDate.getTime() < new Date().setHours(0, 0, 0, 0) && ((exam.status as string) === 'Registration Open' || (exam.status as string) === 'Registrations are Open' || (exam.status as string) === 'Open')) {
+                                                                return 'Closed';
+                                                            }
+                                                        } catch (e) { }
+                                                        return exam.status;
+                                                    })());
 
-                                                return (
-                                                    <div key={exam.id} style={{
-                                                        background: '#FFFFFF',
-                                                        borderRadius: '24px',
-                                                        padding: '28px',
-                                                        border: '1px solid #E2E8F0',
-                                                        display: 'flex',
-                                                        flexDirection: 'column',
-                                                        minHeight: '340px',
-                                                        boxShadow: '0 1px 3px rgba(0,0,0,0.02), 0 10px 25px -10px rgba(0,0,0,0.05)',
-                                                        transition: 'all 0.3s cubic-bezier(0.4, 0, 0.2, 1)',
-                                                        position: 'relative'
-                                                    }} className="premium-exam-square-card" onClick={() => openExamDotMenu === exam.id && setOpenExamDotMenu(null)}>
-                                                        { }
-                                                        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '24px' }}>
-                                                            <div style={{
-                                                                width: '50px',
-                                                                height: '50px',
-                                                                background: 'linear-gradient(135deg, #F0F9FF 0%, #E0F2FE 100%)',
-                                                                color: '#0EA5E9',
-                                                                borderRadius: '14px',
-                                                                display: 'flex',
-                                                                alignItems: 'center',
-                                                                justifyContent: 'center',
-                                                                boxShadow: '0 4px 10px rgba(14, 165, 233, 0.1)'
-                                                            }}>
-                                                                <Layers size={24} />
-                                                            </div>
-                                                            <div style={{
-                                                                background: status.bg,
-                                                                color: status.color,
-                                                                padding: '6px 12px',
-                                                                borderRadius: '20px',
-                                                                fontSize: '10px',
-                                                                fontWeight: 800,
-                                                                textTransform: 'uppercase',
-                                                                letterSpacing: '0.05em',
-                                                                border: `1px solid ${status.color}20`
-                                                            }}>{(() => {
-                                                                if (!exam.deadline) return exam.status;
-                                                                try {
-                                                                    const dDate = new Date(exam.deadline);
-                                                                    if (isNaN(dDate.getTime())) return exam.status;
-                                                                    if (dDate.getTime() < new Date().setHours(0, 0, 0, 0) && ((exam.status as string) === 'Registration Open' || (exam.status as string) === 'Registrations are Open' || (exam.status as string) === 'Open')) {
-                                                                        return 'Closed';
-                                                                    }
-                                                                } catch (e) { }
-                                                                return exam.status;
-                                                            })()}</div>
-                                                        </div>
-
-                                                        { }
-                                                        <div style={{ flex: 1 }}>
-                                                            <div style={{
-                                                                fontSize: '11px',
-                                                                fontWeight: 800,
-                                                                padding: '4px 10px',
-                                                                borderRadius: '6px',
-                                                                background: '#F1F5F9',
-                                                                color: '#64748B',
-                                                                textTransform: 'uppercase',
-                                                                display: 'inline-block',
-                                                                marginBottom: '12px',
-                                                                letterSpacing: '0.05em'
-                                                            }}>{exam.type}</div>
-                                                            <h4 style={{ fontSize: '19px', fontWeight: 800, color: '#0F172A', margin: '0 0 24px 0', lineHeight: 1.3 }}>{exam.title}</h4>
-
-                                                            <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
-                                                                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                                                                    <span style={{ fontSize: '11px', fontWeight: 700, color: '#94A3B8', textTransform: 'uppercase', letterSpacing: '0.05em' }}>REG. DEADLINE</span>
-                                                                    <span style={{ fontSize: '14px', fontWeight: 700, color: '#1E293B' }}>{exam.deadline ? new Date(exam.deadline).toLocaleDateString('en-US', { month: 'short', day: '2-digit', year: 'numeric' }) : 'TBA'}</span>
-                                                                </div>
-                                                                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                                                                    <span style={{ fontSize: '11px', fontWeight: 700, color: '#94A3B8', textTransform: 'uppercase', letterSpacing: '0.05em' }}>REG. STUDENTS</span>
-                                                                    <span style={{ fontSize: '14px', fontWeight: 800, color: 'var(--primary-color)' }}>{getRegisteredStudentCount(exam)}</span>
-                                                                </div>
-                                                            </div>
-                                                        </div>
-
-                                                        { }
-                                                        <div style={{ marginTop: '28px', display: 'flex', gap: '12px', alignItems: 'center' }}>
-                                                            <button
-                                                                className="admin-btn-primary"
-                                                                style={{
-                                                                    flex: 1,
-                                                                    height: '48px',
-                                                                    borderRadius: '12px',
-                                                                    fontSize: '14px',
-                                                                    fontWeight: 700,
-                                                                    background: 'linear-gradient(to right, var(--primary-color), var(--primary-hover))',
-                                                                    border: 'none',
-                                                                    color: '#FFFFFF',
-                                                                    cursor: 'pointer',
-                                                                    boxShadow: '0 4px 12px rgba(124, 58, 237, 0.2)',
+                                                    return (
+                                                        <div key={exam.id} style={{
+                                                            background: '#FFFFFF',
+                                                            borderRadius: '24px',
+                                                            padding: '28px',
+                                                            border: '1px solid #E2E8F0',
+                                                            display: 'flex',
+                                                            flexDirection: 'column',
+                                                            minHeight: '340px',
+                                                            boxShadow: '0 1px 3px rgba(0,0,0,0.02), 0 10px 25px -10px rgba(0,0,0,0.05)',
+                                                            transition: 'all 0.3s cubic-bezier(0.4, 0, 0.2, 1)',
+                                                            position: 'relative'
+                                                        }} className="premium-exam-square-card" onClick={() => openExamDotMenu === exam.id && setOpenExamDotMenu(null)}>
+                                                            { }
+                                                            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '24px' }}>
+                                                                <div style={{
+                                                                    width: '50px',
+                                                                    height: '50px',
+                                                                    background: 'linear-gradient(135deg, #F0F9FF 0%, #E0F2FE 100%)',
+                                                                    color: '#0EA5E9',
+                                                                    borderRadius: '14px',
                                                                     display: 'flex',
                                                                     alignItems: 'center',
                                                                     justifyContent: 'center',
-                                                                    gap: '8px'
-                                                                }}
-                                                                onClick={() => navigate(`/admin/courses/manage/${id}/exams/${exam.id}/students?batch=${encodeURIComponent(selectedBatch || '')}`)}
-                                                            >
-                                                                <Users size={16} />
-                                                                Manage Students
-                                                            </button>
+                                                                    boxShadow: '0 4px 10px rgba(14, 165, 233, 0.1)'
+                                                                }}>
+                                                                    <Layers size={24} />
+                                                                </div>
+                                                                <div style={{
+                                                                    background: status.bg,
+                                                                    color: status.color,
+                                                                    padding: '6px 12px',
+                                                                    borderRadius: '20px',
+                                                                    fontSize: '10px',
+                                                                    fontWeight: 800,
+                                                                    textTransform: 'uppercase',
+                                                                    letterSpacing: '0.05em',
+                                                                    border: `1px solid ${status.color}20`
+                                                                }}>{(() => {
+                                                                    if (!exam.deadline) return exam.status;
+                                                                    try {
+                                                                        const dDate = new Date(exam.deadline);
+                                                                        if (isNaN(dDate.getTime())) return exam.status;
+                                                                        if (dDate.getTime() < new Date().setHours(0, 0, 0, 0) && ((exam.status as string) === 'Registration Open' || (exam.status as string) === 'Registrations are Open' || (exam.status as string) === 'Open')) {
+                                                                            return 'Closed';
+                                                                        }
+                                                                    } catch (e) { }
+                                                                    return exam.status;
+                                                                })()}</div>
+                                                            </div>
+
                                                             { }
-                                                            <div style={{ position: 'relative' }}>
+                                                            <div style={{ flex: 1 }}>
+                                                                <div style={{
+                                                                    fontSize: '11px',
+                                                                    fontWeight: 800,
+                                                                    padding: '4px 10px',
+                                                                    borderRadius: '6px',
+                                                                    background: '#F1F5F9',
+                                                                    color: '#64748B',
+                                                                    textTransform: 'uppercase',
+                                                                    display: 'inline-block',
+                                                                    marginBottom: '12px',
+                                                                    letterSpacing: '0.05em'
+                                                                }}>{exam.type}</div>
+                                                                <h4 style={{ fontSize: '19px', fontWeight: 800, color: '#0F172A', margin: '0 0 24px 0', lineHeight: 1.3 }}>{exam.title}</h4>
+
+                                                                <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
+                                                                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                                                                        <span style={{ fontSize: '11px', fontWeight: 700, color: '#94A3B8', textTransform: 'uppercase', letterSpacing: '0.05em' }}>REG. DEADLINE</span>
+                                                                        <span style={{ fontSize: '14px', fontWeight: 700, color: '#1E293B' }}>{exam.deadline ? new Date(exam.deadline).toLocaleDateString('en-US', { month: 'short', day: '2-digit', year: 'numeric' }) : 'TBA'}</span>
+                                                                    </div>
+                                                                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                                                                        <span style={{ fontSize: '11px', fontWeight: 700, color: '#94A3B8', textTransform: 'uppercase', letterSpacing: '0.05em' }}>REG. STUDENTS</span>
+                                                                        <span style={{ fontSize: '14px', fontWeight: 800, color: 'var(--primary-color)' }}>{getRegisteredStudentCount(exam)}</span>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+
+                                                            { }
+                                                            <div style={{ marginTop: '28px', display: 'flex', gap: '12px', alignItems: 'center' }}>
                                                                 <button
+                                                                    className="admin-btn-primary"
                                                                     style={{
-                                                                        width: '48px',
+                                                                        flex: 1,
                                                                         height: '48px',
                                                                         borderRadius: '12px',
+                                                                        fontSize: '14px',
+                                                                        fontWeight: 700,
+                                                                        background: 'linear-gradient(to right, var(--primary-color), var(--primary-hover))',
+                                                                        border: 'none',
+                                                                        color: '#FFFFFF',
+                                                                        cursor: 'pointer',
+                                                                        boxShadow: '0 4px 12px rgba(124, 58, 237, 0.2)',
                                                                         display: 'flex',
                                                                         alignItems: 'center',
                                                                         justifyContent: 'center',
-                                                                        background: '#F8FAFC',
-                                                                        border: '1px solid #E2E8F0',
-                                                                        color: '#475569',
-                                                                        cursor: 'pointer',
-                                                                        transition: 'all 0.2s ease'
+                                                                        gap: '8px'
                                                                     }}
-                                                                    onClick={(e) => {
-                                                                        e.stopPropagation();
-                                                                        setOpenExamDotMenu(openExamDotMenu === exam.id ? null : exam.id);
-                                                                    }}
-                                                                    title="More options"
-                                                                    onMouseEnter={(e) => { e.currentTarget.style.background = '#F1F5F9'; e.currentTarget.style.color = '#1E293B'; }}
-                                                                    onMouseLeave={(e) => { e.currentTarget.style.background = '#F8FAFC'; e.currentTarget.style.color = '#475569'; }}
+                                                                    onClick={() => navigate(`/admin/courses/manage/${id}/exams/${exam.id}/students?batch=${encodeURIComponent(selectedBatch || '')}`)}
                                                                 >
-                                                                    <MoreVertical size={18} />
+                                                                    <Users size={16} />
+                                                                    Manage Students
                                                                 </button>
-                                                                {openExamDotMenu === exam.id && (
-                                                                    <div
+                                                                { }
+                                                                <div style={{ position: 'relative' }}>
+                                                                    <button
                                                                         style={{
-                                                                            position: 'absolute',
-                                                                            right: 0,
-                                                                            bottom: '54px',
-                                                                            background: '#FFFFFF',
+                                                                            width: '48px',
+                                                                            height: '48px',
                                                                             borderRadius: '12px',
+                                                                            display: 'flex',
+                                                                            alignItems: 'center',
+                                                                            justifyContent: 'center',
+                                                                            background: '#F8FAFC',
                                                                             border: '1px solid #E2E8F0',
-                                                                            boxShadow: '0 8px 24px rgba(0,0,0,0.12)',
-                                                                            zIndex: 50,
-                                                                            minWidth: '160px',
-                                                                            overflow: 'hidden'
+                                                                            color: '#475569',
+                                                                            cursor: 'pointer',
+                                                                            transition: 'all 0.2s ease'
                                                                         }}
+                                                                        onClick={(e) => {
+                                                                            e.stopPropagation();
+                                                                            setOpenExamDotMenu(openExamDotMenu === exam.id ? null : exam.id);
+                                                                        }}
+                                                                        title="More options"
+                                                                        onMouseEnter={(e) => { e.currentTarget.style.background = '#F1F5F9'; e.currentTarget.style.color = '#1E293B'; }}
+                                                                        onMouseLeave={(e) => { e.currentTarget.style.background = '#F8FAFC'; e.currentTarget.style.color = '#475569'; }}
                                                                     >
-                                                                        <button
+                                                                        <MoreVertical size={18} />
+                                                                    </button>
+                                                                    {openExamDotMenu === exam.id && (
+                                                                        <div
                                                                             style={{
-                                                                                width: '100%',
-                                                                                padding: '12px 16px',
-                                                                                display: 'flex',
-                                                                                alignItems: 'center',
-                                                                                gap: '10px',
-                                                                                background: 'none',
-                                                                                border: 'none',
-                                                                                cursor: 'pointer',
-                                                                                fontSize: '14px',
-                                                                                fontWeight: 600,
-                                                                                color: '#1E293B',
-                                                                                textAlign: 'left',
-                                                                                transition: 'background 0.15s ease'
-                                                                            }}
-                                                                            onMouseEnter={(e) => e.currentTarget.style.background = '#F8FAFC'}
-                                                                            onMouseLeave={(e) => e.currentTarget.style.background = 'none'}
-                                                                            onClick={() => {
-                                                                                setOpenExamDotMenu(null);
-                                                                                navigate(`/admin/courses/manage/${id}/exams/edit/${exam.id}?batch=${encodeURIComponent(selectedBatch || '')}`);
+                                                                                position: 'absolute',
+                                                                                right: 0,
+                                                                                bottom: '54px',
+                                                                                background: '#FFFFFF',
+                                                                                borderRadius: '12px',
+                                                                                border: '1px solid #E2E8F0',
+                                                                                boxShadow: '0 8px 24px rgba(0,0,0,0.12)',
+                                                                                zIndex: 50,
+                                                                                minWidth: '160px',
+                                                                                overflow: 'hidden'
                                                                             }}
                                                                         >
-                                                                            <Edit2 size={15} style={{ color: 'var(--primary-color)' }} />
-                                                                            Edit
-                                                                        </button>
-                                                                        <div style={{ height: '1px', background: '#F1F5F9', margin: '0 12px' }} />
-                                                                        <button
-                                                                            style={{
-                                                                                width: '100%',
-                                                                                padding: '12px 16px',
-                                                                                display: 'flex',
-                                                                                alignItems: 'center',
-                                                                                gap: '10px',
-                                                                                background: 'none',
-                                                                                border: 'none',
-                                                                                cursor: 'pointer',
-                                                                                fontSize: '14px',
-                                                                                fontWeight: 600,
-                                                                                color: '#EF4444',
-                                                                                textAlign: 'left',
-                                                                                transition: 'background 0.15s ease'
-                                                                            }}
-                                                                            onMouseEnter={(e) => e.currentTarget.style.background = '#FEF2F2'}
-                                                                            onMouseLeave={(e) => e.currentTarget.style.background = 'none'}
-                                                                            onClick={() => {
-                                                                                setOpenExamDotMenu(null);
-                                                                                handleDeleteExam(exam.id);
-                                                                            }}
-                                                                        >
-                                                                            <Trash2 size={15} />
-                                                                            Delete
-                                                                        </button>
-                                                                    </div>
-                                                                )}
+                                                                            <button
+                                                                                style={{
+                                                                                    width: '100%',
+                                                                                    padding: '12px 16px',
+                                                                                    display: 'flex',
+                                                                                    alignItems: 'center',
+                                                                                    gap: '10px',
+                                                                                    background: 'none',
+                                                                                    border: 'none',
+                                                                                    cursor: 'pointer',
+                                                                                    fontSize: '14px',
+                                                                                    fontWeight: 600,
+                                                                                    color: '#1E293B',
+                                                                                    textAlign: 'left',
+                                                                                    transition: 'background 0.15s ease'
+                                                                                }}
+                                                                                onMouseEnter={(e) => e.currentTarget.style.background = '#F8FAFC'}
+                                                                                onMouseLeave={(e) => e.currentTarget.style.background = 'none'}
+                                                                                onClick={() => {
+                                                                                    setOpenExamDotMenu(null);
+                                                                                    navigate(`/admin/courses/manage/${id}/exams/edit/${exam.id}?batch=${encodeURIComponent(selectedBatch || '')}`);
+                                                                                }}
+                                                                            >
+                                                                                <Edit2 size={15} style={{ color: 'var(--primary-color)' }} />
+                                                                                Edit
+                                                                            </button>
+                                                                            <div style={{ height: '1px', background: '#F1F5F9', margin: '0 12px' }} />
+                                                                            <button
+                                                                                style={{
+                                                                                    width: '100%',
+                                                                                    padding: '12px 16px',
+                                                                                    display: 'flex',
+                                                                                    alignItems: 'center',
+                                                                                    gap: '10px',
+                                                                                    background: 'none',
+                                                                                    border: 'none',
+                                                                                    cursor: 'pointer',
+                                                                                    fontSize: '14px',
+                                                                                    fontWeight: 600,
+                                                                                    color: '#EF4444',
+                                                                                    textAlign: 'left',
+                                                                                    transition: 'background 0.15s ease'
+                                                                                }}
+                                                                                onMouseEnter={(e) => e.currentTarget.style.background = '#FEF2F2'}
+                                                                                onMouseLeave={(e) => e.currentTarget.style.background = 'none'}
+                                                                                onClick={() => {
+                                                                                    setOpenExamDotMenu(null);
+                                                                                    handleDeleteExam(exam.id);
+                                                                                }}
+                                                                            >
+                                                                                <Trash2 size={15} />
+                                                                                Delete
+                                                                            </button>
+                                                                        </div>
+                                                                    )}
+                                                                </div>
                                                             </div>
                                                         </div>
-                                                    </div>
-                                                );
-                                            })}
+                                                    );
+                                                })}
                                         </div>
                                     </div>
                                 </div>
@@ -4777,8 +4777,8 @@ export const ManageCourse: React.FC = () => {
                                 <div style={{ padding: '0 4px' }}>
                                     <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))', gap: '24px' }}>
                                         {exams.filter(e => {
-                                            const matchesBatch = !selectedBatch || 
-                                                (e.batch && e.batch.toString().trim().toLowerCase() === selectedBatch.toString().trim().toLowerCase()) || 
+                                            const matchesBatch = !selectedBatch ||
+                                                (e.batch && e.batch.toString().trim().toLowerCase() === selectedBatch.toString().trim().toLowerCase()) ||
                                                 (e.batch_name && e.batch_name.toString().trim().toLowerCase() === selectedBatch.toString().trim().toLowerCase());
                                             if (!matchesBatch) return false;
                                             let resolvedStatus = e.status;
@@ -5292,129 +5292,129 @@ export const ManageCourse: React.FC = () => {
                                                                                                     </td>
                                                                                                 )}
                                                                                                 <td style={{ verticalAlign: 'middle', fontWeight: 600 }}>
-                                                                                            <span style={{
-                                                                                                padding: '4px 8px',
-                                                                                                background: '#F0F9FF',
-                                                                                                color: '#0284C7',
-                                                                                                borderRadius: '6px',
-                                                                                                fontSize: '12px',
-                                                                                                fontWeight: 700
-                                                                                            }}>
-                                                                                                Attempt {student.attempt}
-                                                                                            </span>
-                                                                                        </td>
-                                                                                        <td style={{ verticalAlign: 'middle' }}>
-                                                                                            {isEditing ? (
-                                                                                                <select
-                                                                                                    className="admin-input mini"
-                                                                                                    style={{ width: '90px', padding: '0 8px', height: '32px', textAlign: 'center', fontWeight: 800, cursor: 'pointer' }}
-                                                                                                    value={editGrade}
-                                                                                                    onChange={(e) => setEditGrade(e.target.value)}
-                                                                                                >
-                                                                                                    {['A+', 'A', 'A-', 'B+', 'B', 'B-', 'C+', 'C', 'C-', 'D', 'E', 'F', 'N/A'].map(g => (
-                                                                                                        <option key={g} value={g}>{g}</option>
-                                                                                                    ))}
-                                                                                                </select>
-                                                                                            ) : (
-                                                                                                <div className={`grade-pill-modern ${result ? result.grade.replace('+', 'plus').replace('-', 'minus').toLowerCase() : 'pending'}`}>
-                                                                                                    {result ? result.grade : 'N/A'}
-                                                                                                </div>
-                                                                                            )}
-                                                                                        </td>
-                                                                                        <td style={{ color: '#64748B', fontSize: '13px', verticalAlign: 'middle' }}>
-                                                                                            {isEditing ? (
-                                                                                                <input
-                                                                                                    type="text"
-                                                                                                    className="admin-input"
-                                                                                                    style={{ width: '100%', height: '32px', fontSize: '13px', padding: '0 8px' }}
-                                                                                                    value={editSpecialNote}
-                                                                                                    onChange={(e) => setEditSpecialNote(e.target.value)}
-                                                                                                />
-                                                                                            ) : (
-                                                                                                (result?.specialNote !== undefined ? result.specialNote : student.specialNote) || '-'
-                                                                                            )}
-                                                                                        </td>
-                                                                                        <td style={{ verticalAlign: 'middle' }}>
-                                                                                            <div style={{ display: 'flex', gap: '8px' }}>
-                                                                                                {isEditing ? (
-                                                                                                    <>
-                                                                                                        <button
-                                                                                                            title="Save"
-                                                                                                            onClick={() => handleSaveEdit(student.id)}
-                                                                                                            style={{
-                                                                                                                width: '32px',
-                                                                                                                height: '32px',
-                                                                                                                borderRadius: '8px',
-                                                                                                                cursor: 'pointer',
-                                                                                                                border: 'none',
-                                                                                                                background: '#D1FAE5',
-                                                                                                                color: '#065F46',
-                                                                                                                display: 'flex',
-                                                                                                                alignItems: 'center',
-                                                                                                                justifyContent: 'center',
-                                                                                                                transition: 'all 0.15s ease'
-                                                                                                            }}
+                                                                                                    <span style={{
+                                                                                                        padding: '4px 8px',
+                                                                                                        background: '#F0F9FF',
+                                                                                                        color: '#0284C7',
+                                                                                                        borderRadius: '6px',
+                                                                                                        fontSize: '12px',
+                                                                                                        fontWeight: 700
+                                                                                                    }}>
+                                                                                                        Attempt {student.attempt}
+                                                                                                    </span>
+                                                                                                </td>
+                                                                                                <td style={{ verticalAlign: 'middle' }}>
+                                                                                                    {isEditing ? (
+                                                                                                        <select
+                                                                                                            className="admin-input mini"
+                                                                                                            style={{ width: '90px', padding: '0 8px', height: '32px', textAlign: 'center', fontWeight: 800, cursor: 'pointer' }}
+                                                                                                            value={editGrade}
+                                                                                                            onChange={(e) => setEditGrade(e.target.value)}
                                                                                                         >
-                                                                                                            <Check size={14} />
-                                                                                                        </button>
-                                                                                                        <button
-                                                                                                            title="Cancel"
-                                                                                                            onClick={() => setEditingStudentId(null)}
-                                                                                                            style={{
-                                                                                                                width: '32px',
-                                                                                                                height: '32px',
-                                                                                                                borderRadius: '8px',
-                                                                                                                cursor: 'pointer',
-                                                                                                                border: 'none',
-                                                                                                                background: '#FEF2F2',
-                                                                                                                color: '#EF4444',
-                                                                                                                display: 'flex',
-                                                                                                                alignItems: 'center',
-                                                                                                                justifyContent: 'center',
-                                                                                                                transition: 'all 0.15s ease'
-                                                                                                            }}
-                                                                                                        >
-                                                                                                            <X size={14} />
-                                                                                                        </button>
-                                                                                                    </>
-                                                                                                ) : (
-                                                                                                    <button
-                                                                                                        title="Edit Result"
-                                                                                                        onClick={() => handleStartEdit(student.id, result, student)}
-                                                                                                        style={{
-                                                                                                            width: '32px',
-                                                                                                            height: '32px',
-                                                                                                            borderRadius: '8px',
-                                                                                                            cursor: 'pointer',
-                                                                                                            border: '1.5px solid var(--primary-color)',
-                                                                                                            background: '#FFFFFF',
-                                                                                                            color: 'var(--primary-color)',
-                                                                                                            display: 'flex',
-                                                                                                            alignItems: 'center',
-                                                                                                            justifyContent: 'center',
-                                                                                                            transition: 'all 0.15s ease'
-                                                                                                        }}
-                                                                                                        onMouseEnter={(e) => {
-                                                                                                            e.currentTarget.style.background = 'var(--primary-color)';
-                                                                                                            e.currentTarget.style.color = '#FFFFFF';
-                                                                                                        }}
-                                                                                                        onMouseLeave={(e) => {
-                                                                                                            e.currentTarget.style.background = '#FFFFFF';
-                                                                                                            e.currentTarget.style.color = 'var(--primary-color)';
-                                                                                                        }}
-                                                                                                    >
-                                                                                                        <Edit2 size={14} />
-                                                                                                    </button>
-                                                                                                )}
-                                                                                            </div>
-                                                                                        </td>
-                                                                                    </tr>
-                                                                                );
-                                                                            })
-                                                                        )}
-                                                                    </tbody>
-                                                                </table>
-                                                            </div>
+                                                                                                            {['A+', 'A', 'A-', 'B+', 'B', 'B-', 'C+', 'C', 'C-', 'D', 'E', 'F', 'N/A'].map(g => (
+                                                                                                                <option key={g} value={g}>{g}</option>
+                                                                                                            ))}
+                                                                                                        </select>
+                                                                                                    ) : (
+                                                                                                        <div className={`grade-pill-modern ${result ? result.grade.replace('+', 'plus').replace('-', 'minus').toLowerCase() : 'pending'}`}>
+                                                                                                            {result ? result.grade : 'N/A'}
+                                                                                                        </div>
+                                                                                                    )}
+                                                                                                </td>
+                                                                                                <td style={{ color: '#64748B', fontSize: '13px', verticalAlign: 'middle' }}>
+                                                                                                    {isEditing ? (
+                                                                                                        <input
+                                                                                                            type="text"
+                                                                                                            className="admin-input"
+                                                                                                            style={{ width: '100%', height: '32px', fontSize: '13px', padding: '0 8px' }}
+                                                                                                            value={editSpecialNote}
+                                                                                                            onChange={(e) => setEditSpecialNote(e.target.value)}
+                                                                                                        />
+                                                                                                    ) : (
+                                                                                                        (result?.specialNote !== undefined ? result.specialNote : student.specialNote) || '-'
+                                                                                                    )}
+                                                                                                </td>
+                                                                                                <td style={{ verticalAlign: 'middle' }}>
+                                                                                                    <div style={{ display: 'flex', gap: '8px' }}>
+                                                                                                        {isEditing ? (
+                                                                                                            <>
+                                                                                                                <button
+                                                                                                                    title="Save"
+                                                                                                                    onClick={() => handleSaveEdit(student.id)}
+                                                                                                                    style={{
+                                                                                                                        width: '32px',
+                                                                                                                        height: '32px',
+                                                                                                                        borderRadius: '8px',
+                                                                                                                        cursor: 'pointer',
+                                                                                                                        border: 'none',
+                                                                                                                        background: '#D1FAE5',
+                                                                                                                        color: '#065F46',
+                                                                                                                        display: 'flex',
+                                                                                                                        alignItems: 'center',
+                                                                                                                        justifyContent: 'center',
+                                                                                                                        transition: 'all 0.15s ease'
+                                                                                                                    }}
+                                                                                                                >
+                                                                                                                    <Check size={14} />
+                                                                                                                </button>
+                                                                                                                <button
+                                                                                                                    title="Cancel"
+                                                                                                                    onClick={() => setEditingStudentId(null)}
+                                                                                                                    style={{
+                                                                                                                        width: '32px',
+                                                                                                                        height: '32px',
+                                                                                                                        borderRadius: '8px',
+                                                                                                                        cursor: 'pointer',
+                                                                                                                        border: 'none',
+                                                                                                                        background: '#FEF2F2',
+                                                                                                                        color: '#EF4444',
+                                                                                                                        display: 'flex',
+                                                                                                                        alignItems: 'center',
+                                                                                                                        justifyContent: 'center',
+                                                                                                                        transition: 'all 0.15s ease'
+                                                                                                                    }}
+                                                                                                                >
+                                                                                                                    <X size={14} />
+                                                                                                                </button>
+                                                                                                            </>
+                                                                                                        ) : (
+                                                                                                            <button
+                                                                                                                title="Edit Result"
+                                                                                                                onClick={() => handleStartEdit(student.id, result, student)}
+                                                                                                                style={{
+                                                                                                                    width: '32px',
+                                                                                                                    height: '32px',
+                                                                                                                    borderRadius: '8px',
+                                                                                                                    cursor: 'pointer',
+                                                                                                                    border: '1.5px solid var(--primary-color)',
+                                                                                                                    background: '#FFFFFF',
+                                                                                                                    color: 'var(--primary-color)',
+                                                                                                                    display: 'flex',
+                                                                                                                    alignItems: 'center',
+                                                                                                                    justifyContent: 'center',
+                                                                                                                    transition: 'all 0.15s ease'
+                                                                                                                }}
+                                                                                                                onMouseEnter={(e) => {
+                                                                                                                    e.currentTarget.style.background = 'var(--primary-color)';
+                                                                                                                    e.currentTarget.style.color = '#FFFFFF';
+                                                                                                                }}
+                                                                                                                onMouseLeave={(e) => {
+                                                                                                                    e.currentTarget.style.background = '#FFFFFF';
+                                                                                                                    e.currentTarget.style.color = 'var(--primary-color)';
+                                                                                                                }}
+                                                                                                            >
+                                                                                                                <Edit2 size={14} />
+                                                                                                            </button>
+                                                                                                        )}
+                                                                                                    </div>
+                                                                                                </td>
+                                                                                            </tr>
+                                                                                        );
+                                                                                    })
+                                                                                )}
+                                                                            </tbody>
+                                                                        </table>
+                                                                    </div>
                                                                 );
                                                             })()}
                                                         </div>
@@ -5648,132 +5648,132 @@ export const ManageCourse: React.FC = () => {
                                                     {filteredStudents.map(student => {
                                                         const isRegistrySelected = selectedRegistryStudentIds.includes(student.id);
                                                         return (
-                                                        <tr key={student.id} style={{ background: isRegistrySelected ? '#F5F3FF' : 'transparent' }}>
-                                                            {hasCreatedGroups && (userRole === 'coordinator' || userRole === 'secretary' || userRole === 'super_admin' || userRole === 'admin' || userRole === 'director') && (
-                                                                <td style={{ textAlign: 'center' }}>
-                                                                    <button
-                                                                        type="button"
-                                                                        style={{ background: 'transparent', border: 'none', cursor: 'pointer', padding: 0, display: 'inline-flex' }}
-                                                                        onClick={() => {
-                                                                            setSelectedRegistryStudentIds(prev =>
-                                                                                isRegistrySelected ? prev.filter(id => id !== student.id) : [...prev, student.id]
-                                                                            );
-                                                                        }}
-                                                                    >
-                                                                        {isRegistrySelected ? (
-                                                                            <CheckSquare size={18} style={{ color: 'var(--primary-color)' }} />
-                                                                        ) : (
-                                                                            <Square size={18} style={{ color: '#CBD5E1' }} />
-                                                                        )}
-                                                                    </button>
-                                                                </td>
-                                                            )}
-                                                            <td>
-                                                                <div style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
-                                                                    <div>
-                                                                        <div className="student-name-bold">{student.displayName || student.name}</div>
-                                                                        <div className="student-email-muted">{student.email}</div>
-                                                                    </div>
-                                                                </div>
-                                                            </td>
-                                                            <td>
-                                                                <span className="id-badge-minimal">{student.id}</span>
-                                                            </td>
-                                                            <td>
-                                                                <span style={{ fontSize: '13px', fontWeight: 600, color: '#334155' }}>
-                                                                    {student.batch || 'No Batch'}
-                                                                </span>
-                                                            </td>
-                                                            {hasCreatedGroups && (
-                                                            <td>
-                                                                {(userRole === 'coordinator' || userRole === 'secretary' || userRole === 'super_admin' || userRole === 'admin' || userRole === 'director') ? (
-                                                                    <select
-                                                                        className="admin-input"
-                                                                        title="Change Student Group"
-                                                                        style={{
-                                                                            height: '32px',
-                                                                            padding: '0 10px',
-                                                                            borderRadius: '8px',
-                                                                            fontSize: '12px',
-                                                                            fontWeight: 700,
-                                                                            background: student.group ? '#F5F3FF' : '#F8FAFC',
-                                                                            border: student.group ? '1px solid #DDD6FE' : '1px solid #CBD5E1',
-                                                                            color: student.group ? 'var(--primary-color)' : '#94A3B8',
-                                                                            cursor: 'pointer'
-                                                                        }}
-                                                                        value={student.group || ''}
-                                                                        onChange={async (e) => {
-                                                                            const newGroup = e.target.value || null;
-                                                                            await handleUpdateStudentGroup(student.id, newGroup);
-                                                                        }}
-                                                                    >
-                                                                        <option value="">Unassigned</option>
-                                                                        {getAvailableGroupsForStudent(student).map(g => (
-                                                                            <option key={g} value={g}>{g}</option>
-                                                                        ))}
-                                                                    </select>
-                                                                ) : (
-                                                                    <span
-                                                                        style={{
-                                                                            display: 'inline-block',
-                                                                            padding: '4px 10px',
-                                                                            borderRadius: '6px',
-                                                                            fontSize: '12px',
-                                                                            fontWeight: 700,
-                                                                            background: student.group ? '#F5F3FF' : '#F1F5F9',
-                                                                            color: student.group ? 'var(--primary-color)' : '#64748B'
-                                                                        }}
-                                                                    >
-                                                                        {student.group || 'Unassigned'}
-                                                                    </span>
-                                                                )}
-                                                            </td>
-                                                            )}
-                                                            <td>
-                                                                <div style={{ color: '#475569', fontSize: '13px', fontWeight: 500 }}>{student.enrollmentDate}</div>
-                                                            </td>
-
-                                                            <td>
-                                                                <div style={{ display: 'flex', gap: '8px' }}>
-                                                                    <a
-                                                                        href={`mailto:${student.email}`}
-                                                                        className="modern-action-btn mail"
-                                                                        title="Contact Student"
-                                                                        style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center' }}
-                                                                    >
-                                                                        <Mail size={14} />
-                                                                    </a>
-                                                                    {userRole !== 'secretary' && userRole !== 'lecturer' && (
+                                                            <tr key={student.id} style={{ background: isRegistrySelected ? '#F5F3FF' : 'transparent' }}>
+                                                                {hasCreatedGroups && (userRole === 'coordinator' || userRole === 'secretary' || userRole === 'super_admin' || userRole === 'admin' || userRole === 'director') && (
+                                                                    <td style={{ textAlign: 'center' }}>
                                                                         <button
-                                                                            className="modern-action-btn delete"
-                                                                            style={{ color: '#EF4444' }}
-                                                                            title="Suspend Access"
+                                                                            type="button"
+                                                                            style={{ background: 'transparent', border: 'none', cursor: 'pointer', padding: 0, display: 'inline-flex' }}
                                                                             onClick={() => {
-                                                                                setConfirmConfig({
-                                                                                    show: true,
-                                                                                    title: 'Suspend Student',
-                                                                                    message: `Are you sure you want to suspend student "${student.displayName || student.name}" from this course?`,
-                                                                                    action: async () => {
-                                                                                        try {
-                                                                                            await courseService.unenrollStudent(id!, student.id);
-                                                                                            const updated = enrolledStudents.filter(s => s.id !== student.id);
-                                                                                            setEnrolledStudents(updated);
-                                                                                            toast.success('Student suspended successfully');
-                                                                                        } catch (err: any) {
-                                                                                            console.error('Failed to suspend student:', err);
-                                                                                            toast.error('Failed to suspend student. Please try again.');
-                                                                                        }
-                                                                                        setConfirmConfig(prev => ({ ...prev, show: false }));
-                                                                                    }
-                                                                                });
+                                                                                setSelectedRegistryStudentIds(prev =>
+                                                                                    isRegistrySelected ? prev.filter(id => id !== student.id) : [...prev, student.id]
+                                                                                );
                                                                             }}
                                                                         >
-                                                                            <X size={14} />
+                                                                            {isRegistrySelected ? (
+                                                                                <CheckSquare size={18} style={{ color: 'var(--primary-color)' }} />
+                                                                            ) : (
+                                                                                <Square size={18} style={{ color: '#CBD5E1' }} />
+                                                                            )}
                                                                         </button>
-                                                                    )}
-                                                                </div>
-                                                            </td>
-                                                        </tr>
+                                                                    </td>
+                                                                )}
+                                                                <td>
+                                                                    <div style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
+                                                                        <div>
+                                                                            <div className="student-name-bold">{student.displayName || student.name}</div>
+                                                                            <div className="student-email-muted">{student.email}</div>
+                                                                        </div>
+                                                                    </div>
+                                                                </td>
+                                                                <td>
+                                                                    <span className="id-badge-minimal">{student.id}</span>
+                                                                </td>
+                                                                <td>
+                                                                    <span style={{ fontSize: '13px', fontWeight: 600, color: '#334155' }}>
+                                                                        {student.batch || 'No Batch'}
+                                                                    </span>
+                                                                </td>
+                                                                {hasCreatedGroups && (
+                                                                    <td>
+                                                                        {(userRole === 'coordinator' || userRole === 'secretary' || userRole === 'super_admin' || userRole === 'admin' || userRole === 'director') ? (
+                                                                            <select
+                                                                                className="admin-input"
+                                                                                title="Change Student Group"
+                                                                                style={{
+                                                                                    height: '32px',
+                                                                                    padding: '0 10px',
+                                                                                    borderRadius: '8px',
+                                                                                    fontSize: '12px',
+                                                                                    fontWeight: 700,
+                                                                                    background: student.group ? '#F5F3FF' : '#F8FAFC',
+                                                                                    border: student.group ? '1px solid #DDD6FE' : '1px solid #CBD5E1',
+                                                                                    color: student.group ? 'var(--primary-color)' : '#94A3B8',
+                                                                                    cursor: 'pointer'
+                                                                                }}
+                                                                                value={student.group || ''}
+                                                                                onChange={async (e) => {
+                                                                                    const newGroup = e.target.value || null;
+                                                                                    await handleUpdateStudentGroup(student.id, newGroup);
+                                                                                }}
+                                                                            >
+                                                                                <option value="">Unassigned</option>
+                                                                                {getAvailableGroupsForStudent(student).map(g => (
+                                                                                    <option key={g} value={g}>{g}</option>
+                                                                                ))}
+                                                                            </select>
+                                                                        ) : (
+                                                                            <span
+                                                                                style={{
+                                                                                    display: 'inline-block',
+                                                                                    padding: '4px 10px',
+                                                                                    borderRadius: '6px',
+                                                                                    fontSize: '12px',
+                                                                                    fontWeight: 700,
+                                                                                    background: student.group ? '#F5F3FF' : '#F1F5F9',
+                                                                                    color: student.group ? 'var(--primary-color)' : '#64748B'
+                                                                                }}
+                                                                            >
+                                                                                {student.group || 'Unassigned'}
+                                                                            </span>
+                                                                        )}
+                                                                    </td>
+                                                                )}
+                                                                <td>
+                                                                    <div style={{ color: '#475569', fontSize: '13px', fontWeight: 500 }}>{student.enrollmentDate}</div>
+                                                                </td>
+
+                                                                <td>
+                                                                    <div style={{ display: 'flex', gap: '8px' }}>
+                                                                        <a
+                                                                            href={`mailto:${student.email}`}
+                                                                            className="modern-action-btn mail"
+                                                                            title="Contact Student"
+                                                                            style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center' }}
+                                                                        >
+                                                                            <Mail size={14} />
+                                                                        </a>
+                                                                        {userRole !== 'secretary' && userRole !== 'lecturer' && (
+                                                                            <button
+                                                                                className="modern-action-btn delete"
+                                                                                style={{ color: '#EF4444' }}
+                                                                                title="Suspend Access"
+                                                                                onClick={() => {
+                                                                                    setConfirmConfig({
+                                                                                        show: true,
+                                                                                        title: 'Suspend Student',
+                                                                                        message: `Are you sure you want to suspend student "${student.displayName || student.name}" from this course?`,
+                                                                                        action: async () => {
+                                                                                            try {
+                                                                                                await courseService.unenrollStudent(id!, student.id);
+                                                                                                const updated = enrolledStudents.filter(s => s.id !== student.id);
+                                                                                                setEnrolledStudents(updated);
+                                                                                                toast.success('Student suspended successfully');
+                                                                                            } catch (err: any) {
+                                                                                                console.error('Failed to suspend student:', err);
+                                                                                                toast.error('Failed to suspend student. Please try again.');
+                                                                                            }
+                                                                                            setConfirmConfig(prev => ({ ...prev, show: false }));
+                                                                                        }
+                                                                                    });
+                                                                                }}
+                                                                            >
+                                                                                <X size={14} />
+                                                                            </button>
+                                                                        )}
+                                                                    </div>
+                                                                </td>
+                                                            </tr>
                                                         );
                                                     })}
                                                 </tbody>

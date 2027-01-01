@@ -1266,7 +1266,7 @@ export const Applications: React.FC = () => {
 
         return (
             <div className="approvals-detail-view">
-                <div style={{ marginBottom: '24px' }}>
+                <div style={{ marginBottom: '12px' }}>
                     <button className="am-back-btn" onClick={() => setViewMode('list')}>
                         <ArrowLeft size={18} /> Back
                     </button>
@@ -1427,7 +1427,7 @@ export const Applications: React.FC = () => {
 
         return (
             <div className="approvals-detail-view">
-                <div style={{ marginBottom: '24px' }}>
+                <div style={{ marginBottom: '12px' }}>
                     <button className="am-back-btn" onClick={() => setViewMode('list')}>
                         <ArrowLeft size={18} /> Back
                     </button>

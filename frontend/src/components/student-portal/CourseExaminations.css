@@ -1752,7 +1752,7 @@
 
 /* Portal Navigation Styles */
 .portal-navigation-container {
-    margin-bottom: 20px;
+    margin-bottom: 12px;
     display: flex;
     align-items: stretch;
     gap: 8px;
