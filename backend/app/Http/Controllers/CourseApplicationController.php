@@ -7,6 +7,7 @@ use Illuminate\Support\Facades\Hash;
 use App\Models\CourseApplication;
 use App\Models\Course;
 use App\Models\Batch;
+use App\Models\Group;
 use App\Models\User;
 use Illuminate\Support\Facades\DB;
 
@@ -19,7 +20,7 @@ class CourseApplicationController extends Controller
 
         $query = CourseApplication::with([
             'course:id,title,code',
-            'batch:id,name,course_id',
+            'batch:id,name,course_id,groups',
             'user:id,full_name,display_name,email,student_number',
             'secretaryApprover:id,full_name',
             'coordinatorApprover:id,full_name',
@@ -294,6 +295,17 @@ class CourseApplicationController extends Controller
                     $application->approved_by_coordinator = $user->id;
                     $application->coordinator_comment = $comment;
                     $application->coordinator_approved_at = now();
+                    if ($request->has('group')) {
+                        $assignedGroup = $request->input('group') ? trim((string) $request->input('group')) : null;
+                        $targetGroupRecord = ($assignedGroup && $application->batch_id)
+                            ? Group::where('batch_id', $application->batch_id)->where('name', $assignedGroup)->lockForUpdate()->first()
+                            : null;
+                        if ($targetGroupRecord) {
+                            $targetGroupRecord->ensureCapacityForAdditional(1, $application->user_id ? (int) $application->user_id : null);
+                        }
+                        $application->group = $assignedGroup;
+                        $application->group_id = $targetGroupRecord ? $targetGroupRecord->id : null;
+                    }
                     $application->approval_level = 2;
                     $application->status = 'pending';
                     break;
@@ -304,6 +316,14 @@ class CourseApplicationController extends Controller
                     $application->approved_by_director = $user->id;
                     $application->director_comment = $comment;
                     $application->director_approved_at = now();
+                    if ($request->has('group') && $request->input('group') !== null && $request->input('group') !== '') {
+                        $assignedGroup = trim((string) $request->input('group'));
+                        $targetGroupRecord = $application->batch_id
+                            ? Group::where('batch_id', $application->batch_id)->where('name', $assignedGroup)->lockForUpdate()->first()
+                            : null;
+                        $application->group = $assignedGroup;
+                        $application->group_id = $targetGroupRecord ? $targetGroupRecord->id : null;
+                    }
                     $application->approval_level = 3;
                     $application->status = 'approved';
 
@@ -386,9 +406,26 @@ class CourseApplicationController extends Controller
                     }
 
                     if ($newUser) {
-
                         $batchName = $application->batch ? $application->batch->name : null;
-                        $newUser->courses()->syncWithoutDetaching([$application->course_id => ['batch' => $batchName]]);
+                        $targetGroupRecord = null;
+                        if ($application->batch_id && $application->group) {
+                            $targetGroupRecord = Group::where('batch_id', $application->batch_id)
+                                ->where('name', $application->group)
+                                ->lockForUpdate()
+                                ->first();
+                            if ($targetGroupRecord) {
+                                $targetGroupRecord->ensureCapacityForAdditional(1, (int) $newUser->id);
+                            }
+                        }
+                        $groupId = $targetGroupRecord ? $targetGroupRecord->id : $application->group_id;
+                        $newUser->courses()->syncWithoutDetaching([
+                            $application->course_id => [
+                                'batch' => $batchName,
+                                'group' => $application->group ?? null,
+                                'group_id' => $groupId,
+                            ]
+                        ]);
+                        $application->group_id = $groupId;
                         $application->user_id = $newUser->id;
                     }
                     break;

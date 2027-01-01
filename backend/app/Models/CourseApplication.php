@@ -14,6 +14,8 @@ class CourseApplication extends Model
         'applicant_nic',
         'course_id',
         'batch_id',
+        'group',
+        'group_id',
         'status',
         'approval_level',
         'phone',
@@ -69,6 +71,11 @@ class CourseApplication extends Model
     public function batch()
     {
         return $this->belongsTo(Batch::class);
+    }
+
+    public function groupRecord()
+    {
+        return $this->belongsTo(Group::class, 'group_id');
     }
 
     public function user()
