@@ -244,7 +244,7 @@ export const CreateExam: React.FC = () => {
     return (
         <>
         <div className="cm-container">
-            <div className="admin-page-header" style={{ display: 'flex', flexDirection: 'column', gap: '20px', alignItems: 'flex-start' }}>
+            <div className="admin-page-header" style={{ display: 'flex', flexDirection: 'column', gap: '12px', alignItems: 'flex-start' }}>
                 <button className="cm-back-btn" onClick={() => navigate(`/admin/courses/manage/${id}?batch=${encodeURIComponent(examBatch)}&section=exams`)} style={{ background: '#FFFFFF', border: '1px solid #E2E8F0', padding: '10px 18px', borderRadius: '12px', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#475569', boxShadow: '0 1px 2px rgba(0,0,0,0.05)' }}>
                     <ArrowLeft size={20} />
                 </button>

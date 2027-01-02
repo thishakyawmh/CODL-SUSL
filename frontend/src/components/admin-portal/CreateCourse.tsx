@@ -320,7 +320,7 @@ export const CreateCourse: React.FC = () => {
     return (
         <div className="cm-container">
             <div style={{
-                marginBottom: '36px',
+                marginBottom: '12px',
                 display: 'flex',
                 alignItems: 'stretch',
                 gap: '8px'

@@ -180,7 +180,7 @@ export const BatchGroupExchangeRequests: React.FC = () => {
     return (
         <div className="cm-container" style={{ maxWidth: '1240px', margin: '0 auto', paddingBottom: '60px' }}>
             {/* Breadcrumb Navigation */}
-            <div style={{ marginBottom: '24px', display: 'flex', alignItems: 'center', gap: '12px', flexWrap: 'wrap' }}>
+            <div style={{ marginBottom: '12px', display: 'flex', alignItems: 'center', gap: '12px', flexWrap: 'wrap' }}>
                 <button
                     className="am-back-btn"
                     onClick={() => navigate(`/admin/courses/manage/${id}?batch=${encodeURIComponent(batchName)}`)}
