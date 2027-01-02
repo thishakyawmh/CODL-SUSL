@@ -856,7 +856,12 @@ export const ManageCourse: React.FC = () => {
     };
 
 
-    const [activeSection, _setActiveSection] = useState<'details' | 'exams' | 'results' | 'students' | 'materials' | 'enrollment_req' | 'approvals_req' | 'announcements' | 'waitlist' | 'group_requests' | 'group_enrollment' | null>(urlSection as any);
+    const [activeSection, _setActiveSection] = useState<'details' | 'exams' | 'results' | 'students' | 'materials' | 'enrollment_req' | 'approvals_req' | 'announcements' | 'waitlist' | 'group_requests' | 'group_enrollment' | null>(
+        urlSection === 'group_requests' || urlSection === 'group_enrollment' ? 'enrollment_req' : (urlSection as any)
+    );
+    const [enrollMgmtTab, setEnrollMgmtTab] = useState<'requests' | 'assign' | 'exchange'>(
+        urlSection === 'group_enrollment' ? 'assign' : (urlSection === 'group_requests' ? 'exchange' : 'requests')
+    );
 
 
     useEffect(() => {
@@ -865,6 +870,12 @@ export const ManageCourse: React.FC = () => {
         if (urlBatch && !urlSection && userRole === 'lecturer') {
             _setActiveSection('materials');
             updateNavigation(urlBatch, 'materials', null);
+        } else if (urlSection === 'group_enrollment') {
+            _setActiveSection('enrollment_req');
+            setEnrollMgmtTab('assign');
+        } else if (urlSection === 'group_requests') {
+            _setActiveSection('enrollment_req');
+            setEnrollMgmtTab('exchange');
         } else {
             _setActiveSection(urlSection as any);
         }
@@ -890,6 +901,18 @@ export const ManageCourse: React.FC = () => {
     }
 
     function setActiveSection(section: 'details' | 'exams' | 'results' | 'students' | 'materials' | 'enrollment_req' | 'approvals_req' | 'announcements' | 'waitlist' | 'group_requests' | 'group_enrollment' | null) {
+        if (section === 'group_enrollment') {
+            setEnrollMgmtTab('assign');
+            _setActiveSection('enrollment_req');
+            updateNavigation(selectedBatch, 'enrollment_req', selectedGroup);
+            return;
+        }
+        if (section === 'group_requests') {
+            setEnrollMgmtTab('exchange');
+            _setActiveSection('enrollment_req');
+            updateNavigation(selectedBatch, 'enrollment_req', selectedGroup);
+            return;
+        }
         _setActiveSection(section);
         updateNavigation(selectedBatch, section, selectedGroup);
     }
@@ -1686,7 +1709,7 @@ export const ManageCourse: React.FC = () => {
             setGroupExchangeRequests([]);
             setGroupExchangeGroups([]);
         }
-    }, [selectedBatchObj?.id, hasCreatedGroups, activeSection === 'group_requests']);
+    }, [selectedBatchObj?.id, hasCreatedGroups, activeSection === 'enrollment_req', enrollMgmtTab]);
 
     const getTargetGroupCapacityInfo = (req: any) => {
         const targetName = (req.requested_group || '').toString().trim().toLowerCase();
@@ -3137,30 +3160,72 @@ export const ManageCourse: React.FC = () => {
                                 {activeSection === 'students' && 'Students'}
                                 {activeSection === 'materials' && 'Materials'}
                                 {activeSection === 'announcements' && 'Announcements'}
-                                {activeSection === 'enrollment_req' && 'Enrollments'}
+                                {activeSection === 'enrollment_req' && 'Enrollment Management'}
                                 {activeSection === 'approvals_req' && 'Approvals'}
                                 {activeSection === 'waitlist' && 'Waitlist'}
-                                {activeSection === 'group_requests' && 'Group Exchanging Requests'}
-                                {activeSection === 'group_enrollment' && 'Assign Management'}
                             </span>
                         </>
                     )}
                 </div>
             </div>
 
-            {activeSection !== 'approvals_req' && activeSection !== 'enrollment_req' && activeSection !== 'waitlist' && activeSection !== 'group_requests' && (
-                <div
-                    className="admin-page-header"
-                    style={
-                        selectedBatch && !activeSection && !selectedGroup && hasCreatedGroups && userRole !== 'lecturer'
-                            ? { marginBottom: '20px', flexDirection: 'column', alignItems: 'flex-start', gap: '16px' }
-                            : { marginBottom: '12px' }
-                    }
-                >
+            {selectedBatch && !activeSection && !selectedGroup && hasCreatedGroups && userRole !== 'lecturer' && (
+                <div className="mc-group-actions-grid" style={{ marginBottom: '22px' }}>
+                    <button
+                        type="button"
+                        className="mc-group-action-tile primary"
+                        onClick={() => {
+                            setEnrollMgmtTab('requests');
+                            setActiveSection('enrollment_req');
+                        }}
+                    >
+                        <div className="mc-group-action-icon" style={{ background: '#F0F9FF', color: '#0EA5E9' }}>
+                            <ClipboardList size={20} />
+                        </div>
+                        <div className="mc-group-action-text">
+                            <span className="mc-group-action-title">Enrollment Management</span>
+                            <span className="mc-group-action-desc">Requests, group assignments, and group exchange approvals</span>
+                        </div>
+                        <div className="mc-group-action-right">
+                            {(getFilteredEnrollmentRequests().filter(r => (r.status || '').toLowerCase() === 'pending').length + groupExchangeRequests.filter(r => r.status === 'pending').length) > 0 && (
+                                <span className="mc-group-action-badge">
+                                    {getFilteredEnrollmentRequests().filter(r => (r.status || '').toLowerCase() === 'pending').length + groupExchangeRequests.filter(r => r.status === 'pending').length}
+                                </span>
+                            )}
+                            <ChevronRight size={18} className="mc-group-action-arrow" />
+                        </div>
+                    </button>
+                    <button
+                        type="button"
+                        className="mc-group-action-tile"
+                        onClick={() => setActiveSection('announcements')}
+                    >
+                        <div className="mc-group-action-icon" style={{ background: '#FDF2F8', color: '#DB2777' }}>
+                            <Mail size={20} />
+                        </div>
+                        <div className="mc-group-action-text">
+                            <span className="mc-group-action-title">Announcements</span>
+                            <span className="mc-group-action-desc">Broadcast updates and important notices to {selectedBatch}</span>
+                        </div>
+                        <div className="mc-group-action-right">
+                            <ChevronRight size={18} className="mc-group-action-arrow" />
+                        </div>
+                    </button>
+                </div>
+            )}
+
+            {selectedBatch && !activeSection && !selectedGroup && hasCreatedGroups && userRole !== 'lecturer' ? (
+                <div className="mc-groups-section-header">
+                    <h2 className="mc-groups-section-title">{`${selectedBatch} - Groups`}</h2>
+                    <p className="mc-groups-section-subtitle">
+                        {`Manage groups for ${course.title} - ${selectedBatch}.`}
+                    </p>
+                </div>
+            ) : (activeSection !== 'approvals_req' && activeSection !== 'enrollment_req' && activeSection !== 'waitlist' && activeSection !== 'group_requests') && (
+                <div className="admin-page-header" style={{ marginBottom: '12px' }}>
                     <div>
                         <h1 className="admin-page-title">
                             {!selectedBatch && !activeSection && 'Select Batch'}
-                            {selectedBatch && !activeSection && !selectedGroup && hasCreatedGroups && userRole !== 'lecturer' && `${selectedBatch} — Groups`}
                             {selectedBatch && !activeSection && (selectedGroup !== null || !hasCreatedGroups || userRole === 'lecturer') && (
                                 selectedGroup && selectedGroup !== '__ALL__' ? `${selectedBatch} • ${selectedGroup} Management` : `${selectedBatch} Management`
                             )}
@@ -3174,7 +3239,6 @@ export const ManageCourse: React.FC = () => {
                         </h1>
                         <p className="admin-page-subtitle" style={{ marginBottom: '0' }}>
                             {!selectedBatch && !activeSection && `Manage batches for ${course.title}.`}
-                            {selectedBatch && !activeSection && !selectedGroup && hasCreatedGroups && userRole !== 'lecturer' && `Manage groups for ${course.title} - ${selectedBatch}.`}
                             {selectedBatch && !activeSection && (selectedGroup !== null || !hasCreatedGroups || userRole === 'lecturer') && `Overview and management modules for ${course.title} - ${selectedBatch}${selectedGroup && selectedGroup !== '__ALL__' ? ` (${selectedGroup})` : ''}.`}
                             {activeSection === 'details' && 'Update basic information, timelines and academic structures.'}
                             {activeSection === 'announcements' && 'Broadcast messages, updates, and important notices to the entire batch.'}
@@ -3189,76 +3253,11 @@ export const ManageCourse: React.FC = () => {
                         </p>
                     </div>
 
-                    <div className="admin-header-actions" style={selectedBatch && !activeSection && !selectedGroup && hasCreatedGroups && userRole !== 'lecturer' ? { justifyContent: 'flex-start', width: '100%' } : undefined}>
+                    <div className="admin-header-actions">
                         {!selectedBatch && !activeSection && (userRole === 'secretary' || userRole === 'coordinator' || userRole === 'director') && (
                             <button className="create-exam-btn" onClick={() => setActiveSection('waitlist')} style={{ background: 'linear-gradient(135deg, var(--primary-color) 0%, var(--primary-hover) 100%)', boxShadow: '0 4px 15px rgba(124,58,237,0.2)' }}>
                                 <List size={18} /> Waitlist
                             </button>
-                        )}
-                        {selectedBatch && !activeSection && !selectedGroup && hasCreatedGroups && userRole !== 'lecturer' && (
-                            <div style={{ display: 'flex', alignItems: 'center', gap: '12px', flexWrap: 'wrap' }}>
-                                {['coordinator', 'secretary', 'super_admin', 'admin', 'director'].includes(userRole) && (
-                                    <button
-                                        type="button"
-                                        className="create-exam-btn"
-                                        style={{
-                                            background: 'linear-gradient(135deg, var(--primary-color) 0%, var(--primary-hover) 100%)',
-                                            boxShadow: '0 4px 15px rgba(124,58,237,0.2)',
-                                            display: 'inline-flex',
-                                            alignItems: 'center',
-                                            gap: '8px'
-                                        }}
-                                        onClick={() => setActiveSection('group_requests')}
-                                    >
-                                        <Users size={17} />
-                                        <span>Group Exchanging Requests</span>
-                                        {groupExchangeRequests.filter(r => r.status === 'pending').length > 0 && (
-                                            <span style={{
-                                                background: '#FFFFFF',
-                                                color: 'var(--primary-color)',
-                                                fontSize: '11px',
-                                                fontWeight: 800,
-                                                padding: '2px 8px',
-                                                borderRadius: '12px'
-                                            }}>
-                                                {groupExchangeRequests.filter(r => r.status === 'pending').length}
-                                            </span>
-                                        )}
-                                    </button>
-                                )}
-                                <button
-                                    type="button"
-                                    className="admin-btn-outline"
-                                    style={{ height: '42px', padding: '0 16px', borderRadius: '10px', fontSize: '13px', fontWeight: 700, display: 'inline-flex', alignItems: 'center', gap: '8px', background: '#FFFFFF' }}
-                                    onClick={() => {
-                                        setSearchQuery('');
-                                        setSelectedRegistryStudentIds([]);
-                                        setBulkRegistryTargetGroup(availableGroups[0] || '');
-                                        setActiveSection('group_enrollment');
-                                    }}
-                                >
-                                    <UserCheck size={16} />
-                                    <span>Assign Management</span>
-                                </button>
-                                <button
-                                    type="button"
-                                    className="admin-btn-outline"
-                                    style={{ height: '42px', padding: '0 16px', borderRadius: '10px', fontSize: '13px', fontWeight: 700, display: 'inline-flex', alignItems: 'center', gap: '8px', background: '#FFFFFF' }}
-                                    onClick={() => setActiveSection('enrollment_req')}
-                                >
-                                    <ClipboardList size={16} />
-                                    <span>Enrollment Management</span>
-                                </button>
-                                <button
-                                    type="button"
-                                    className="admin-btn-outline"
-                                    style={{ height: '42px', padding: '0 16px', borderRadius: '10px', fontSize: '13px', fontWeight: 700, display: 'inline-flex', alignItems: 'center', gap: '8px', background: '#FFFFFF' }}
-                                    onClick={() => setActiveSection('announcements')}
-                                >
-                                    <Mail size={16} />
-                                    <span>Announcements</span>
-                                </button>
-                            </div>
                         )}
 
                         {activeSection === 'details' && (
@@ -3589,7 +3588,7 @@ export const ManageCourse: React.FC = () => {
             )}
 
             {selectedBatch && activeSection === null && !selectedGroup && hasCreatedGroups && userRole !== 'lecturer' && (
-                <div style={{ padding: '0 4px' }}>
+                <div>
                     <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))', gap: '24px' }}>
                         {(() => {
                             const records = (selectedBatchObj?.groupRecords && selectedBatchObj.groupRecords.length > 0)
@@ -3831,7 +3830,7 @@ export const ManageCourse: React.FC = () => {
             {selectedBatch && activeSection === null && (selectedGroup !== null || !hasCreatedGroups || userRole === 'lecturer') && (
                 <div className="management-nav-container">
                     {(!hasCreatedGroups || !selectedGroup || selectedGroup === '__ALL__') && (
-                        <div className="nav-button-card" onClick={() => setActiveSection('enrollment_req')}>
+                        <div className="nav-button-card" onClick={() => { setEnrollMgmtTab('requests'); setActiveSection('enrollment_req'); }}>
                             <div style={{
                                 position: 'absolute',
                                 top: '24px',
@@ -3945,6 +3944,67 @@ export const ManageCourse: React.FC = () => {
             )}
 
 
+
+            {activeSection === 'enrollment_req' && (
+                <div className="mc-enroll-tabs-bar" role="tablist" aria-label="Enrollment Management sections">
+                    <button
+                        type="button"
+                        role="tab"
+                        aria-selected={enrollMgmtTab === 'requests'}
+                        className={`mc-enroll-tab ${enrollMgmtTab === 'requests' ? 'active' : ''}`}
+                        onClick={() => setEnrollMgmtTab('requests')}
+                    >
+                        <ClipboardList size={16} />
+                        <span>Enrollment Requests</span>
+                        {getFilteredEnrollmentRequests().filter(r => (r.status || '').toLowerCase() === 'pending').length > 0 && (
+                            <span className="mc-enroll-tab-badge">
+                                {getFilteredEnrollmentRequests().filter(r => (r.status || '').toLowerCase() === 'pending').length}
+                            </span>
+                        )}
+                    </button>
+
+                    {hasCreatedGroups && userRole !== 'lecturer' && (
+                        <button
+                            type="button"
+                            role="tab"
+                            aria-selected={enrollMgmtTab === 'assign'}
+                            className={`mc-enroll-tab ${enrollMgmtTab === 'assign' ? 'active' : ''}`}
+                            onClick={() => {
+                                setSearchQuery('');
+                                setSelectedRegistryStudentIds([]);
+                                setBulkRegistryTargetGroup(availableGroups[0] || '');
+                                setEnrollMgmtTab('assign');
+                            }}
+                        >
+                            <UserCheck size={16} />
+                            <span>Assign Management</span>
+                            {enrolledStudents.filter(s => (!selectedBatch || s.batch?.trim().toLowerCase() === selectedBatch.trim().toLowerCase()) && !s.group).length > 0 && (
+                                <span className="mc-enroll-tab-badge">
+                                    {enrolledStudents.filter(s => (!selectedBatch || s.batch?.trim().toLowerCase() === selectedBatch.trim().toLowerCase()) && !s.group).length}
+                                </span>
+                            )}
+                        </button>
+                    )}
+
+                    {hasCreatedGroups && ['coordinator', 'secretary', 'super_admin', 'admin', 'director'].includes(userRole) && (
+                        <button
+                            type="button"
+                            role="tab"
+                            aria-selected={enrollMgmtTab === 'exchange'}
+                            className={`mc-enroll-tab ${enrollMgmtTab === 'exchange' ? 'active' : ''}`}
+                            onClick={() => setEnrollMgmtTab('exchange')}
+                        >
+                            <Users size={16} />
+                            <span>Group Exchange Requests</span>
+                            {groupExchangeRequests.filter(r => r.status === 'pending').length > 0 && (
+                                <span className="mc-enroll-tab-badge">
+                                    {groupExchangeRequests.filter(r => r.status === 'pending').length}
+                                </span>
+                            )}
+                        </button>
+                    )}
+                </div>
+            )}
 
             {activeSection !== null && (
                 <div className="manage-course-sections-container">
@@ -5792,7 +5852,7 @@ export const ManageCourse: React.FC = () => {
                         </>
                     )}
 
-                    {activeSection === 'group_enrollment' && (
+                    {(activeSection === 'enrollment_req' && enrollMgmtTab === 'assign') && (
                         <>
                             {(() => {
                                 const batchUnassignedAll = enrolledStudents
@@ -5816,34 +5876,45 @@ export const ManageCourse: React.FC = () => {
                                 const canAssignGroups = ['coordinator', 'secretary', 'super_admin', 'admin', 'director'].includes(userRole);
 
                                 return (
-                                    <div className="manage-section-main-card">
-                                        <div className="section-card-content">
-                                            <div className="form-section-card no-shadow" style={{ paddingTop: '20px' }}>
-                                                <div style={{ marginBottom: '20px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '16px' }}>
-                                                    <div className="search-box-wrapper" style={{ position: 'relative' }}>
-                                                        <Search size={16} style={{ position: 'absolute', left: '12px', top: '50%', transform: 'translateY(-50%)', color: '#64748B' }} />
-                                                        <input
-                                                            type="text"
-                                                            placeholder="Search by name or ID..."
-                                                            className="admin-input"
-                                                            style={{ paddingLeft: '36px', width: '320px', height: '42px' }}
-                                                            value={searchQuery}
-                                                            onChange={(e) => setSearchQuery(e.target.value)}
-                                                        />
-                                                    </div>
-
-                                                    <span style={{
-                                                        fontSize: '13px',
-                                                        fontWeight: 700,
-                                                        padding: '8px 14px',
-                                                        borderRadius: '10px',
-                                                        background: '#F5F3FF',
-                                                        color: 'var(--primary-color)',
-                                                        border: '1px solid #DDD6FE'
-                                                    }}>
-                                                        Unassigned Students: {batchUnassignedAll.length}
-                                                    </span>
+                                    <div className="section-content-fade">
+                                        <div className="admin-page-top-card" style={{ background: '#FFFFFF', padding: '28px 32px', borderRadius: '20px', marginBottom: '20px', border: '1px solid #E2E8F0', boxShadow: '0 4px 6px -1px rgba(0, 0, 0, 0.05)' }}>
+                                            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '16px' }}>
+                                                <div>
+                                                    <h2 style={{ fontSize: '22px', fontWeight: 800, color: '#0F172A', margin: 0 }}>Assign Management</h2>
+                                                    <p style={{ color: '#64748B', fontSize: '14px', margin: '4px 0 0 0' }}>
+                                                        Assign unassigned students in {selectedBatch} to groups.
+                                                    </p>
                                                 </div>
+                                                <span style={{
+                                                    fontSize: '13px',
+                                                    fontWeight: 700,
+                                                    padding: '8px 14px',
+                                                    borderRadius: '10px',
+                                                    background: '#F5F3FF',
+                                                    color: 'var(--primary-color)',
+                                                    border: '1px solid #DDD6FE'
+                                                }}>
+                                                    Unassigned Students: {batchUnassignedAll.length}
+                                                </span>
+                                            </div>
+                                        </div>
+
+                                        <div className="manage-section-main-card">
+                                            <div className="section-card-content">
+                                                <div className="form-section-card no-shadow" style={{ paddingTop: '20px' }}>
+                                                    <div style={{ marginBottom: '20px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '16px' }}>
+                                                        <div className="search-box-wrapper" style={{ position: 'relative' }}>
+                                                            <Search size={16} style={{ position: 'absolute', left: '12px', top: '50%', transform: 'translateY(-50%)', color: '#64748B' }} />
+                                                            <input
+                                                                type="text"
+                                                                placeholder="Search by name or ID..."
+                                                                className="admin-input"
+                                                                style={{ paddingLeft: '36px', width: '320px', height: '42px' }}
+                                                                value={searchQuery}
+                                                                onChange={(e) => setSearchQuery(e.target.value)}
+                                                            />
+                                                        </div>
+                                                    </div>
 
                                                 {canAssignGroups && availableGroups.length > 0 && (
                                                     <div style={{
@@ -6061,6 +6132,7 @@ export const ManageCourse: React.FC = () => {
                                                 )}
                                             </div>
                                         </div>
+                                    </div>
                                     </div>
                                 );
                             })()}
@@ -6376,7 +6448,7 @@ export const ManageCourse: React.FC = () => {
                     )}
 
                     { }
-                    {activeSection === 'enrollment_req' && (
+                    {(activeSection === 'enrollment_req' && enrollMgmtTab === 'requests') && (
                         <div className="section-content-fade">
                             <div className="modern-admin-card" style={{ padding: '0', background: 'transparent', border: 'none', boxShadow: 'none' }}>
                                 <div className="admin-page-top-card" style={{ background: '#FFFFFF', padding: '32px', borderRadius: '24px', marginBottom: '24px', border: '1px solid rgba(0,0,0,0.05)', display: 'flex', flexDirection: 'column', gap: '20px' }}>
@@ -6642,7 +6714,7 @@ export const ManageCourse: React.FC = () => {
                         </div>
                     )}
 
-                    {activeSection === 'group_requests' && (
+                    {(activeSection === 'enrollment_req' && enrollMgmtTab === 'exchange') && (
                         <div className="section-content-fade">
                             <div className="admin-page-top-card" style={{ background: '#FFFFFF', padding: '28px 32px', borderRadius: '20px', marginBottom: '24px', border: '1px solid #E2E8F0', boxShadow: '0 4px 6px -1px rgba(0, 0, 0, 0.05)' }}>
                                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', width: '100%', flexWrap: 'wrap', gap: '20px' }}>
@@ -6652,7 +6724,7 @@ export const ManageCourse: React.FC = () => {
                                         </div>
                                         <div>
                                             <h2 style={{ fontSize: '24px', fontWeight: 800, color: '#0F172A', margin: 0 }}>
-                                                {selectedBatch} — Group Exchange Requests
+                                                {selectedBatch} - Group Exchange Requests
                                             </h2>
                                             <p style={{ color: '#64748B', fontSize: '14px', margin: '4px 0 0 0' }}>
                                                 Review student requests to change groups, inspect their exchange history, and accept or decline requests.
@@ -6669,14 +6741,6 @@ export const ManageCourse: React.FC = () => {
                                         >
                                             <RefreshCw size={15} style={{ animation: isLoadingGroupRequests ? 'spin 1.5s linear infinite' : 'none' }} />
                                             <span>{isLoadingGroupRequests ? 'Refreshing...' : 'Refresh'}</span>
-                                        </button>
-                                        <button
-                                            type="button"
-                                            className="admin-btn-secondary"
-                                            style={{ height: '42px', padding: '0 18px', borderRadius: '10px', fontSize: '13px', fontWeight: 700 }}
-                                            onClick={() => setActiveSection(null)}
-                                        >
-                                            ← Back to Groups
                                         </button>
                                     </div>
                                 </div>
